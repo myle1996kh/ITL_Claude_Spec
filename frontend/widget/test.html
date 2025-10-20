@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentHub Widget Test Page</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #007bff;
+            font-size: 20px;
+        }
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        .config {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .config-label {
+            font-weight: 600;
+            color: #555;
+        }
+        .config-value {
+            color: #333;
+            font-family: monospace;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .note strong {
+            color: #856404;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            color: #155724;
+        }
+        .demo-content {
+            line-height: 1.8;
+            color: #555;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        .feature-card h3 {
+            margin-top: 0;
+            color: #007bff;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AgentHub Widget Demo</h1>
+        <p class="subtitle">Test the embeddable AI chat widget in action</p>
+
+        <div class="section">
+            <h2>📋 Current Configuration</h2>
+            <div class="config">
+                <div class="config-label">API URL:</div>
+                <div class="config-value" id="api-url">http://localhost:8000</div>
+
+                <div class="config-label">API Key:</div>
+                <div class="config-value" id="api-key">Get from seed script</div>
+
+                <div class="config-label">Agent ID:</div>
+                <div class="config-value" id="agent-id">Get from seed script</div>
+
+                <div class="config-label">Position:</div>
+                <div class="config-value">bottom-right</div>
+            </div>
+        </div>
+
+        <div class="note">
+            <strong>⚠️ Setup Required:</strong> Before testing, you need to:
+            <ol style="margin: 10px 0; padding-left: 20px;">
+                <li>Run the backend server: <code>uvicorn app.main:app --reload</code></li>
+                <li>Run the seed script: <code>python scripts/seed_db.py</code></li>
+                <li>Copy the API Key and Agent Config ID from the seed output</li>
+                <li>Update the script tag below with your credentials</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Features to Test</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <h3>💬 Real-time Chat</h3>
+                    <p>Send messages and receive streaming responses from the AI agent</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💾 Persistence</h3>
+                    <p>Conversation history saved in localStorage - refresh to test</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔧 Tool Execution</h3>
+                    <p>Ask the agent to search the web or query knowledge base</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📱 Responsive</h3>
+                    <p>Works on desktop and mobile devices</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💡 Example Prompts to Try</h2>
+            <div class="demo-content">
+                <ul>
+                    <li>"Hello! What can you help me with?"</li>
+                    <li>"Can you search for information about Python FastAPI?"</li>
+                    <li>"Tell me about LangChain and its capabilities"</li>
+                    <li>"What tools do you have access to?"</li>
+                    <li>"Help me understand how multi-tenant systems work"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📝 Integration Code</h2>
+            <p>To add this widget to your website, include this script tag:</p>
+
+            <div class="code-block">
+&lt;script
+    src="http://localhost:8000/static/embed.js"
+    data-api-url="http://localhost:8000"
+    data-api-key="YOUR_API_KEY_HERE"
+    data-agent-config-id="YOUR_AGENT_CONFIG_ID_HERE"
+    data-position="bottom-right"
+    data-primary-color="#007bff"
+    data-title="Chat with AgentDebt"&gt;
+&lt;/script&gt;
+            </div>
+
+            <p style="margin-top: 15px;"><strong>Configuration Options:</strong></p>
+            <ul>
+                <li><code>data-api-url</code> - Your backend API URL</li>
+                <li><code>data-api-key</code> - Tenant API key (required)</li>
+                <li><code>data-agent-config-id</code> - Agent configuration ID</li>
+                <li><code>data-position</code> - Widget position: "bottom-right" or "bottom-left"</li>
+                <li><code>data-primary-color</code> - Widget theme color (hex code)</li>
+                <li><code>data-title</code> - Widget header title</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🔍 Testing Checklist</h2>
+            <div class="demo-content">
+                <label><input type="checkbox"> Widget loads and displays chat button</label><br>
+                <label><input type="checkbox"> Click button to open chat interface</label><br>
+                <label><input type="checkbox"> Send a message and receive response</label><br>
+                <label><input type="checkbox"> Messages display correctly with formatting</label><br>
+                <label><input type="checkbox"> Refresh page - conversation persists</label><br>
+                <label><input type="checkbox"> Close and reopen widget - conversation remains</label><br>
+                <label><input type="checkbox"> Test on mobile viewport (resize window)</label><br>
+                <label><input type="checkbox"> Try asking agent to use tools</label><br>
+                <label><input type="checkbox"> Check browser console for errors</label><br>
+                <label><input type="checkbox"> Verify WebSocket connection in Network tab</label><br>
+            </div>
+        </div>
+
+        <div class="success">
+            <strong>✅ Widget Active:</strong> The chat widget should appear in the bottom-right corner of this page.
+            Click the blue chat button to start a conversation with AgentDebt!
+        </div>
+
+        <div class="demo-content" style="margin-top: 30px;">
+            <h2>📚 About AgentHub</h2>
+            <p>
+                AgentHub is a multi-tenant AI agent platform that enables businesses to deploy
+                configurable AI agents via embeddable web widgets. This demo page showcases the
+                core functionality of the platform.
+            </p>
+            <p>
+                <strong>Technology Stack:</strong> FastAPI, SQLAlchemy, LangChain, PostgreSQL,
+                Redis, ChromaDB, React (admin), TypeScript (widget)
+            </p>
+        </div>
+    </div>
+
+    <!-- AgentHub Widget Integration -->
+    <!--
+    INSTRUCTIONS:
+    1. Run the backend server first
+    2. Run the seed script and get your API key
+    3. Uncomment the script below and replace YOUR_API_KEY_HERE and YOUR_AGENT_CONFIG_ID_HERE
+    4. Make sure the widget bundle is built: npm run build
+    5. Serve the widget file from your backend or use a static server
+    -->
+
+    <!--
+    <script
+        src="http://localhost:8000/static/embed.js"
+        data-api-url="http://localhost:8000"
+        data-api-key="YOUR_API_KEY_HERE"
+        data-agent-config-id="YOUR_AGENT_CONFIG_ID_HERE"
+        data-position="bottom-right"
+        data-primary-color="#007bff"
+        data-title="Chat with AgentDebt">
+    </script>
+    -->
+
+    <script>
+        // Update the config display with actual values when available
+        const urlParams = new URLSearchParams(window.location.search);
+        const apiKey = urlParams.get('api_key');
+        const agentId = urlParams.get('agent_id');
+
+        if (apiKey) {
+            document.getElementById('api-key').textContent = apiKey;
+        }
+        if (agentId) {
+            document.getElementById('agent-id').textContent = agentId;
+        }
+    </script>
+</body>
+</html>
