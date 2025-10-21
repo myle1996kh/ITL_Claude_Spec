@@ -14,10 +14,9 @@ class ToolConfig(BaseModel):
 
     __tablename__ = "tool_configs"
 
-    tool_name = Column(String(100), unique=True, nullable=False, index=True)
-    tool_class = Column(String(100), nullable=False)  # HTTPGetTool, RAGTool, etc.
-    display_name = Column(String(255), nullable=False)
+    name = Column(String(100), unique=True, nullable=False, index=True)
     description = Column(Text, nullable=False)
+    tool_type = Column(String(50), nullable=False)  # http, rag, custom, etc.
     input_schema = Column(JSON, nullable=False)  # JSON Schema for inputs
     config = Column(JSON, default=dict, nullable=False)  # Tool-specific configuration
     is_active = Column(Boolean, default=True, nullable=False, index=True)
@@ -28,7 +27,7 @@ class ToolConfig(BaseModel):
     )
 
     def __repr__(self):
-        return f"<ToolConfig(id={self.id}, tool_name={self.tool_name}, tool_class={self.tool_class})>"
+        return f"<ToolConfig(id={self.id}, name={self.name}, tool_type={self.tool_type})>"
 
 
 class TenantToolPermission(BaseModel):

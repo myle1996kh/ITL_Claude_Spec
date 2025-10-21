@@ -47,6 +47,7 @@ build/
 .idea/
 *.swp
 *.swo
+nul
 *~
 .DS_Store
 Thumbs.db

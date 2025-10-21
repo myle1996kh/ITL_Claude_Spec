@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/python.exe -m pip install --upgrade pip)",
+      "Bash(npm install)",
+      "Bash(mkdir -p \"specs/004-chatbot-flow-first\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

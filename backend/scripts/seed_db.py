@@ -21,6 +21,8 @@ from sqlalchemy import select
 from app.core.database import AsyncSessionLocal, engine
 from app.core.security import generate_api_key, encrypt_api_key
 from app.models.base import Base
+# Import all models to ensure they're registered with SQLAlchemy before any operations
+from app.models import tenant, user, agent, llm, tool, conversation, knowledge  # noqa: F401
 from app.models.tenant import Tenant
 from app.models.agent import AgentConfig
 from app.models.tool import ToolConfig, TenantToolPermission
@@ -67,14 +69,11 @@ async def seed_data():
         llm_config = TenantLLMConfig(
             tenant_id=tenant.id,
             provider="openai",
-            api_key_encrypted=encrypt_api_key("YOUR_OPENAI_API_KEY_HERE"),
+            api_key=encrypt_api_key("YOUR_OPENAI_API_KEY_HERE"),
             base_url=None,
             default_model="gpt-4",
             priority=1,
             is_active=True,
-            config={
-                "organization": None,
-            }
         )
         db.add(llm_config)
         print("✓ Created LLM configuration (OpenAI)")
@@ -178,11 +177,10 @@ Guidelines:
             temperature=0.7,
             max_tokens=2000,
             memory_config={
-                "type": "postgres",
+                "type": "buffer",
                 "max_messages": 20,
-                "ttl": 3600,  # 1 hour cache
             },
-            tool_ids=[http_tool.id, rag_tool.id]
+            tool_ids=[str(http_tool.id), str(rag_tool.id)]
         )
         db.add(agent_config)
         await db.flush()

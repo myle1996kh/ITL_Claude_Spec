@@ -33,7 +33,7 @@ class AgentConfig(BaseModel):
 
     # Relationships
     tenant = relationship("Tenant", back_populates="agent_configs")
-    conversations = relationship("Conversation", back_populates="agent")
+    conversations = relationship("Conversation", back_populates="agent_config")
 
     def __repr__(self):
         return f"<AgentConfig(id={self.id}, name={self.name}, tenant_id={self.tenant_id})>"

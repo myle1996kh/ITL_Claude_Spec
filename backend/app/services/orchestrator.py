@@ -3,12 +3,13 @@
 from typing import AsyncGenerator, Dict, List, Optional, Any
 from uuid import UUID
 
-from langchain.agents import AgentExecutor, create_openai_tools_agent
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain_core.runnables import Runnable
+from langchain_core.tools import BaseTool
 from langgraph.graph import StateGraph, END
 from langgraph.graph.message import add_messages
-from langgraph.prebuilt import ToolNode
+from langgraph.prebuilt import ToolNode, create_react_agent
 from sqlalchemy.ext.asyncio import AsyncSession
 from typing_extensions import TypedDict
 

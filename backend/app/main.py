@@ -58,21 +58,22 @@ async def health_check():
 
     # Check database connection
     try:
+        from sqlalchemy import text
         async with engine.connect() as conn:
-            await conn.execute("SELECT 1")
+            await conn.execute(text("SELECT 1"))
         health_status["database"] = "connected"
-    except Exception:
-        health_status["database"] = "disconnected"
+    except Exception as e:
+        health_status["database"] = f"disconnected: {str(e)}"
         health_status["status"] = "unhealthy"
 
-    # Check Redis connection
+    # Check Redis connection (optional - not required for basic functionality)
     try:
         redis = await get_redis()
         await redis.ping()
         health_status["redis"] = "connected"
     except Exception:
-        health_status["redis"] = "disconnected"
-        health_status["status"] = "unhealthy"
+        health_status["redis"] = "not available (optional)"
+        # Redis is optional, so don't mark as unhealthy
 
     return health_status
 

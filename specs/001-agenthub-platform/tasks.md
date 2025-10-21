@@ -44,7 +44,7 @@
 - [x] T012 Implement API key authentication in backend/app/core/security.py (extract tenant_id from X-API-Key header)
 - [x] T013 Implement dependency injection in backend/app/api/deps.py (get_db AsyncSession, get_current_tenant)
 - [x] T014 Initialize Alembic in backend/alembic/ (env.py configured for async, script.py.mako)
-- [ ] T015 Create Alembic migration 001_init_base_schema.py for 10 tables (tenants, users, conversations, messages, agent_configs, tenant_llm_configs, tool_configs, tenant_tool_permissions, knowledge_documents, file_uploads)
+- [x] T015 Create Alembic migration 001_init_base_schema.py for 10 tables (tenants, users, conversations, messages, agent_configs, tenant_llm_configs, tool_configs, tenant_tool_permissions, knowledge_documents, file_uploads)
 - [x] T016 Create FastAPI app initialization in backend/app/main.py (CORS, routers, health endpoint)
 - [x] T017 Implement application config in backend/app/core/config.py (Pydantic BaseSettings for env vars)
 
@@ -117,14 +117,14 @@
 ### Implementation for User Story 2
 
 **Pydantic Schemas**:
-- [ ] T048 [P] [US2] Create agent config schemas in backend/app/schemas/agent.py (AgentConfigCreate, AgentConfigUpdate with validation)
-- [ ] T049 [P] [US2] Create tool schemas in backend/app/schemas/tool.py (ToolConfigResponse, TenantToolPermissionUpdate)
-- [ ] T050 [P] [US2] Create knowledge schemas in backend/app/schemas/knowledge.py (KnowledgeDocumentCreate, KnowledgeDocumentResponse)
+- [x] T048 [P] [US2] Create agent config schemas in backend/app/schemas/agent.py (AgentConfigCreate, AgentConfigUpdate with validation)
+- [x] T049 [P] [US2] Create tool schemas in backend/app/schemas/tool.py (ToolConfigResponse, TenantToolPermissionUpdate)
+- [x] T050 [P] [US2] Create knowledge schemas in backend/app/schemas/knowledge.py (KnowledgeDocumentCreate, KnowledgeDocumentResponse)
 
 **API Endpoints** (depends on US1 models):
-- [ ] T051 [P] [US2] Implement agent CRUD endpoints in backend/app/api/v1/agents.py (GET /agents, POST /agents, GET /agents/{id}, PATCH /agents/{id}, DELETE /agents/{id} soft delete)
-- [ ] T052 [P] [US2] Implement tool management endpoints in backend/app/api/v1/tools.py (GET /tools, GET /tools/permissions, PATCH /tools/permissions/{tool_id})
-- [ ] T053 [US2] Invalidate agent cache in AgentLoader service when agent updated (Redis DEL tenant:{tenant_id}:agent:{agent_id})
+- [x] T051 [P] [US2] Implement agent CRUD endpoints in backend/app/api/v1/agents.py (GET /agents, POST /agents, GET /agents/{id}, PATCH /agents/{id}, DELETE /agents/{id} soft delete)
+- [x] T052 [P] [US2] Implement tool management endpoints in backend/app/api/v1/tools.py (GET /tools, GET /tools/permissions, PATCH /tools/permissions/{tool_id})
+- [x] T053 [US2] Invalidate agent cache in AgentLoader service when agent updated (Redis DEL tenant:{tenant_id}:agent:{agent_id})
 
 **Frontend Admin Dashboard**:
 - [ ] T054 [P] [US2] Create API client in frontend/admin/src/services/api.ts (axios/fetch wrapper with X-API-Key header, baseURL from env)
